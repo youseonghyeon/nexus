@@ -4,100 +4,92 @@
 ![macOS](https://img.shields.io/badge/macOS-27%2B-black)
 ![arch](https://img.shields.io/badge/Apple%20silicon-arm64-black)
 
-서버 여러 대를 한 창에서 다루는 macOS 앱입니다. 서버 상태를 지켜보다가 바로 SSH 로 들어가고, 터널을 열고, 파일을 옮기고, 망이 이상하면 그 자리에서 진단합니다.
+English | [한국어](README.ko.md)
 
-*A native macOS dashboard for your servers — status, SSH terminal, tunnels, file transfer and network diagnostics in one window.*
+Nexus is a macOS app for managing servers across home, office and VPN networks. Check status, open SSH, start tunnels, move files and diagnose the network from one window.
 
-![서버 화면 — 상태, 접속 버튼, 원격 정보](docs/images/server.png)
+![Server screen — status, connect actions and remote info](docs/images/server.png)
 
-## 왜 만들었나
+- **Knows each server's network.** Every server is tagged Direct, Intranet, VPN or Tailscale. When that network is down, its Connect buttons are disabled; when it is up, connections use that network only.
+- **Keeps the intranet separate.** Plug in an office Ethernet adapter and only Nexus's connections use it. Other apps and internet traffic stay on your default route, and system routes are not changed.
+- **Nothing to install on servers.** Specs, services, ports, schedules and live load are read over SSH.
 
-집 서버, 회사 내부망 서버, VPN 너머 장비가 섞여 있으면 "지금 저 서버에 닿는가"부터 헷갈립니다. Nexus 는 서버마다 **어느 망으로 가는지**(직접 · 내부망 · VPN · Tailscale)를 알고 있어서, 망이 꺼져 있으면 접속 버튼을 끄고 켜져 있으면 그 망으로만 연결합니다.
+![Intranet screen — gateway, link and the servers on that network](docs/images/network.png)
 
-내부망 이더넷을 꽂으면 인터넷까지 그쪽으로 새는 문제도 다룹니다. 시스템 경로를 건드리지 않고 이 앱이 여는 연결만 내부망 어댑터에 묶기 때문에, 다른 프로그램은 내부망에 닿지 않고 인터넷은 원래 경로로 나갑니다.
+## Install
 
-## 기능
-
-**서버**
-- 그룹별 서버 목록과 상태 점 (응답 · 켜졌는데 SSH 안 됨 · 꺼짐), 운영·스테이징 태그
-- SSH 터미널 탭 ([libghostty](https://github.com/ghostty-org/ghostty) 기반), 로컬 셸 탭, 자주 쓰는 명령 모음
-- 원격 정보: Spec · Network · Services · Ports · Schedule · Live — 서버에 아무것도 설치하지 않고 읽기만 합니다
-- 변경 이력: 원격 정보를 볼 때마다 지난번과 견줘 달라진 것(열린 포트 · 설치된 업데이트 · 실패한 서비스 · 컨테이너 · Kernel)을 남깁니다
-- 서버 시점 진단 (Diagnose): 서버에 들어가지 않고 그 서버에서 ping · TCP · HTTP · DNS 를 재 봅니다
-- Linux · Windows · OpenWrt 공유기 (방화벽 존 매트릭스, 접속 기기, WireGuard 피어)
-- 한 서버의 여러 계정, 서버별 비밀번호·키 파일
-- 서버별 메모·로그인 보관 (암호화) — 앱 안 브라우저에서 로그인 저장을 묻고, 누르면 채웁니다
-- 켜짐·꺼짐 알림, Wake-on-LAN 부팅, 종료
-
-**터널 · 전송 · 브라우저**
-- 포트 터널과 DB 터널. 서버 주소 그대로(`db.work:5432`) 붙을 수 있게 루프백 별칭과 hosts 이름을 붙여 줍니다
-- 업로드·다운로드 (진행률, 폴더, Finder 에서 끌어 놓기)
-- 서버를 거쳐 여는 앱 안 브라우저 탭 — 그 서버에서 브라우저를 켠 것처럼, `127.0.0.1` 은 그 서버 자신입니다
-- 브라우저 탭의 페이지 번역 — 기기 안 번역이라 내부망 페이지의 글도 밖으로 나가지 않습니다
-- 로그 창의 번역 — 줄마다 메시지를 번역해 원문 아래에 보입니다 (같은 기기 안 번역)
-
-**이 Mac 의 망**
-- Wi-Fi · Ethernet · VPN · Tailscale · 내부망 상태와 켜기/끄기
-- 진단: Ping · 경로 추적 · TCP · DNS · HTTP 단계별 시간 · ARP 스캔 — 고른 어댑터로만 나갑니다
-- 라우팅 테이블과 경로 그림, 패킷 캡처 (대화·TCP 문제·DNS·WireGuard 요약, `.pcap` 저장)
-- System · Disk · Bluetooth 화면
-
-**그 밖**
-- 메뉴바 패널: 창을 닫아 둔 채 망 스위치·서버 상태·터널 확인
-- 앱 안 업데이트
-
-![망 화면 — 내부망 어댑터의 게이트웨이·링크·그 망의 서버](docs/images/network.png)
-
-## 설치
-
-macOS 27 이상, Apple silicon 이 필요합니다.
+Requires macOS 27 or later on Apple silicon. The interface is in Korean.
 
 ```zsh
 brew tap youseonghyeon/nexus
-brew trust youseonghyeon/nexus    # 공식 저장소가 아닌 tap 은 한 번 신뢰 등록이 필요합니다
+brew trust youseonghyeon/nexus    # third-party taps must be trusted once
 brew install --cask nexus
 ```
 
-Homebrew 를 쓰지 않으면 [Releases](https://github.com/youseonghyeon/nexus/releases/latest) 에서 `Nexus-<버전>.zip` 을 받아 풀고 `Nexus.app` 을 응용 프로그램 폴더로 옮깁니다. 공증된 앱이라 바로 열립니다.
+Without Homebrew, download `Nexus-<version>.zip` from [Releases](https://github.com/youseonghyeon/nexus/releases/latest) and move `Nexus.app` to Applications. The app is notarized.
 
-### 업데이트
+Updates arrive in the app: a banner appears at the bottom of the sidebar, and **업데이트** (Update) installs and relaunches. To check manually, choose **Nexus ▸ 업데이트 확인…**.
 
-새 버전이 나오면 사이드바 아래에 띠가 뜹니다. **업데이트**를 누르면 받아서 바꾼 뒤 앱을 다시 시작합니다. 직접 확인하려면 메뉴 **Nexus ▸ 업데이트 확인…** 을 누릅니다.
+## Features
 
-## 시작하기
+**Servers**
+- Grouped server list with status (up · up without SSH · down) and prod/staging tags
+- SSH terminal tabs built on [libghostty](https://github.com/ghostty-org/ghostty), local shell tabs, snippets
+- Remote info — Spec, Network, Services, Ports, Schedule, Live — with a history of what changed since last time (open ports, installed updates, failed services, containers, kernel)
+- Run ping, TCP, HTTP and DNS checks from the server's side
+- Linux, Windows and OpenWrt routers (firewall zone matrix, clients, WireGuard peers)
+- Up/down notifications, Wake-on-LAN, shutdown
+- Multiple accounts per server, per-server passwords and key files, encrypted notes and saved logins
 
-1. 앱을 열고 사이드바의 **서버 추가**를 누릅니다.
-2. 이름 · IP · 사용자 · 종류(Linux / Windows / OpenWrt)를 넣고 망을 고릅니다.
+**Tunnels, files and browser**
+- Port and database tunnels with loopback aliases and hosts names, so `db.work:5432` works as written
+- Uploads and downloads with progress, folders and Finder drag-and-drop
+- In-app browser tabs routed through a server — `127.0.0.1` is the server itself
+- On-device translation for web pages and log lines; text never leaves the Mac
 
-   | 망 | 언제 |
+**This Mac**
+- Wi-Fi, Ethernet, VPN, Tailscale and Intranet status, with on/off switches
+- Ping, traceroute, TCP, DNS, HTTP timing and ARP scan, sent through the adapter you pick
+- Routing table and route map; packet capture with conversation, TCP-issue, DNS and WireGuard summaries (`.pcap` export)
+- System, Disk and Bluetooth screens
+- Menu bar panel for network switches, server status and tunnels while the window is closed
+
+![System screen — CPU, memory, processes and power](docs/images/system.png)
+
+## Getting started
+
+1. Click **서버 추가** (Add Server) in the sidebar.
+2. Enter name, IP, user and type (Linux / Windows / OpenWrt), then pick the network.
+
+   | Network | Use when |
    | --- | --- |
-   | Direct | 같은 대역이거나 공인 IP — 이 Mac 의 기본 경로로 바로 |
-   | Intranet | 별도 이더넷 어댑터로만 닿는 내부망 |
-   | VPN | 시스템 설정의 VPN(WireGuard 등)이 연결돼 있을 때만 |
-   | Tailscale | Tailscale 피어 |
+   | Direct | Same subnet or a public IP, via this Mac's default route |
+   | Intranet | Reachable only through a separate Ethernet adapter |
+   | VPN | A system VPN (WireGuard etc.) is connected |
+   | Tailscale | The server is a Tailscale peer |
 
-3. 서버를 고르면 상태와 접속 버튼이 나옵니다. **SSH** 로 터미널 탭이 열립니다.
+3. Select the server to see its status. **SSH** opens a terminal tab.
 
-비밀번호는 서버 화면의 접속 카드에 저장해 두면 SSH·터널·전송에 창 없이 쓰입니다. 키 파일도 서버마다 고를 수 있습니다.
+Save a password on the server's connection card and SSH, tunnels and transfers stop asking for it. Key files can be set per server.
 
-### 단축키
+### Keyboard shortcuts
 
-| 키 | 동작 |
+| Key | Action |
 | --- | --- |
-| ⌘K | 서버·터널 검색 |
-| ⌘1 – ⌘9 | 그 번호의 서버 고르기 (⌘ 를 누르고 있으면 번호가 보입니다) |
-| ⌘T / ⌘⇧T | 새 SSH 탭 / 로컬 셸 탭 |
-| ⌘W | 보이는 탭 닫기 |
-| ⌘⇧[ / ⌘⇧] | 이전 / 다음 탭 |
-| ⌘P | 명령 모음 |
-| ⌘F | 터미널에서 찾기 (⌘G 다음 · ⌘⇧G 이전) |
-| ⌘R | 지금 상태 확인 |
-| ⌥⌘P | 패킷 캡처 |
-| ⌘, | 설정 |
+| ⌘K | Search servers and tunnels |
+| ⌘1 – ⌘9 | Select a server by number (hold ⌘ to show numbers) |
+| ⌘T / ⌘⇧T | New SSH tab / local shell tab |
+| ⌘W | Close the visible tab |
+| ⌘⇧[ / ⌘⇧] | Previous / next tab |
+| ⌘P | Snippets |
+| ⌘F | Find in terminal (⌘G next · ⌘⇧G previous) |
+| ⌘R | Check status now |
+| ⌥⌘P | Packet capture |
+| ⌘, | Settings |
 
-## 서버 목록 파일
+## Server list
 
-서버 목록은 텍스트 파일 하나입니다 (`~/Library/Application Support/Servers/servers.conf`). 앱에서 추가·편집하면 이 파일이 바뀌고, 직접 고친 뒤 ⌘⇧R 로 다시 읽어도 됩니다.
+The server list is a single text file, `~/Library/Application Support/Servers/servers.conf`. Changes made in the app are written there; after editing it by hand, press ⌘⇧R to reload.
 
 ```ini
 [homelab]
@@ -111,40 +103,33 @@ role=Home server
 env=HOST, K3S
 ```
 
-모든 키의 설명은 그 파일의 머리 주석에 있고, 여러 기능을 쓴 예시는 저장소의 [`servers.conf`](servers.conf) 입니다. **서버 ▸ 서버 내보내기… / 가져오기…** 로 목록을 주고받을 수 있습니다 (비밀번호는 들어가지 않습니다).
+Every key is documented in the file's header comment. For a fuller example, see [`servers.conf`](servers.conf). Export and import the list with **서버 ▸ 서버 내보내기… / 가져오기…** — passwords are not included.
 
-## 권한과 개인 정보
+## Permissions and privacy
 
-| 무엇 | 왜 |
+| Permission | Why |
 | --- | --- |
-| 위치 | Wi-Fi 이름(SSID)을 읽을 때 — macOS 가 위치 권한을 요구합니다 |
-| 블루투스 | Bluetooth 화면의 기기 배터리·연결 |
-| 알림 | 서버 켜짐·꺼짐, 전송 완료·실패 |
-| 관리자 인증 | 네트워크 서비스 켜기/끄기, hosts 이름, 패킷 캡처 — 그때마다 Touch ID 또는 암호 |
+| Location | macOS requires it to read the Wi-Fi name (SSID) |
+| Bluetooth | Device battery and connection on the Bluetooth screen |
+| Notifications | Server up/down, transfer finished/failed |
+| Administrator | Network service on/off, hosts names, packet capture — Touch ID or password each time |
 
-- **비밀번호**는 `passwords.bin` 에 AES-GCM 으로 암호화해 두고, 키는 로그인 키체인에 있습니다. 파일만으로는 풀 수 없습니다.
-- **메모·로그인**은 같은 키로 `notes.bin` 에 암호화해 둡니다. 키체인을 읽지 못하면 열지 않습니다.
-- **사용 기록이나 통계는 보내지 않습니다.** 등록한 서버 말고 앱이 접속하는 곳은 이렇습니다.
-  - 업데이트 확인 — GitHub (켤 때와 하루 한 번)
-  - 공인 IP 와 위치 표시 — ip-api.com, 실패하면 ipify (망 화면을 볼 때)
-  - 누를 때만: 속도 측정(Apple `networkQuality`), 경로 추적의 주소 검색(ip-api.com), 진단 도구에 직접 넣은 대상
-- Mac 관리자 암호는 저장하지 않습니다.
+- **Passwords** are encrypted with AES-GCM in `passwords.bin`. The key lives in your login keychain, so the file alone cannot be decrypted.
+- **Notes and saved logins** are encrypted with the same key in `notes.bin`.
+- **No analytics.** Apart from your servers, Nexus connects only to:
+  - GitHub — update checks, at launch and once a day
+  - ip-api.com, falling back to ipify — public IP and location, while a network screen is open
+  - On demand: speed test (Apple `networkQuality`), traceroute address lookup (ip-api.com), and targets you enter in diagnostics
+- Your Mac administrator password is never stored.
 
-관리자 인증에 Touch ID 를 쓰려면 터미널에서 한 번 실행합니다.
+To use Touch ID for administrator prompts, run once:
 
 ```zsh
 sudo sh -c 'printf "auth       sufficient     pam_tid.so\n" > /etc/pam.d/sudo_local'
 ```
 
-## 변경 기록
+## More
 
-버전별 변경은 [CHANGELOG.md](CHANGELOG.md) 에 있습니다.
-
-## 고마운 프로젝트
-
-- [libghostty-spm](https://github.com/Lakr233/libghostty-spm) — 터미널
-- [Sparkle](https://github.com/sparkle-project/Sparkle) — 앱 안 업데이트
-
-## 라이선스
-
-앱은 무료로 받아 쓸 수 있습니다. 소스 코드는 공개하지 않습니다 — [LICENSE](LICENSE).
+- Changes by version: [CHANGELOG.md](CHANGELOG.md)
+- Built with [libghostty-spm](https://github.com/Lakr233/libghostty-spm) (terminal) and [Sparkle](https://github.com/sparkle-project/Sparkle) (updates)
+- Free to download and use. The source code is not public — see [LICENSE](LICENSE).
