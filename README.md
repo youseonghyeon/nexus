@@ -43,8 +43,8 @@ Updates arrive in the app: a banner appears at the bottom of the sidebar, and **
 
 **Tunnels, files and browser**
 - Port and database tunnels with loopback aliases and hosts names, so `db.work:5432` works as written
-- Uploads and downloads with progress, folders and Finder drag-and-drop
-- In-app browser tabs routed through a server — `127.0.0.1` is the server itself
+- Uploads and downloads with progress, folders and Finder drag-and-drop — pause and resume, files already there are skipped, a preview shows what will be sent
+- In-app browser tabs routed through a server — `127.0.0.1` is the server itself. Per-server bookmarks (drag to reorder) and page zoom
 - On-device translation for web pages and log lines; text never leaves the Mac
 
 **This Mac**
@@ -83,6 +83,8 @@ Save a password on the server's connection card and SSH, tunnels and transfers s
 | ⌘⇧[ / ⌘⇧] | Previous / next tab |
 | ⌘P | Snippets |
 | ⌘F | Find in terminal (⌘G next · ⌘⇧G previous) |
+| ⌘+ / ⌘− / ⌘0 | Browser tab: zoom in / out / actual size (terminal tab: font size) |
+| ⌘[ / ⌘] | Browser tab: back / forward |
 | ⌘R | Check status now |
 | ⌥⌘P | Packet capture |
 | ⌘, | Settings |
